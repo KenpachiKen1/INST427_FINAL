@@ -14,8 +14,9 @@ This app is query-only. Users can filter and analyze the data, but cannot add, e
 
 
 ## Pages
-There are 4 pages, one for each of our advanced queries:
+There are 5 pages. Every page has a button to download its results as a CSV file.
 
+- Song Explorer -> Filter songs by genre, release year, popularity, energy and valence to find songs for a specific mood
 - Top Artist by Genre -> The most popular artist in each genre. You can set the minimum number of songs an artist needs to be counted.
 - Most-Playlisted Songs -> The songs that show up in the most playlists, filtered by minimum popularity
 - Audio Features -> Compares high and low popularity songs on danceability, energy, valence, acousticness and instrumentalness. The popularity cutoff is adjustable (68 by default).
