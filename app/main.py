@@ -64,7 +64,7 @@ with artists:
     else:
         top["avg_popularity"] = top["avg_popularity"].astype(float)
         top["label"] = top["genre_name"] + ": " + top["artist_name"]
-        bars = alt.Chart(top).mark_bar().encode(
+        bars = alt.Chart(top).mark_bar(color="#555555").encode(
             x=alt.X("avg_popularity", title="Average popularity", scale=alt.Scale(domain=[0, 100])),
             y=alt.Y("label", sort="-x", title=None, axis=alt.Axis(labelLimit=300)),
             tooltip=["genre_name", "artist_name", "n_tracks", "avg_popularity"],
@@ -93,14 +93,10 @@ with features:
     if gap.empty or gap["avg_high_popularity"].isna().all():
         st.info("No songs are that popular, lower the cutoff.")
     else:
-        plot = gap.melt(id_vars="feature", value_vars=["avg_high_popularity", "avg_low_popularity"],
-                        var_name="group", value_name="average")
-        plot["average"] = plot["average"].astype(float)
-        plot["group"] = plot["group"].map({
-            "avg_high_popularity": f"Popularity {cutoff}+",
-            "avg_low_popularity": f"Under {cutoff}",
-        })
-        st.bar_chart(plot, x="feature", y="average", color="group", stack=False,
+        plot = gap[["feature", "avg_high_popularity", "avg_low_popularity"]].copy()
+        plot.columns = ["feature", f"Popularity {cutoff}+", f"Under {cutoff}"]
+        plot = plot.set_index("feature").astype(float)
+        st.bar_chart(plot, color=["#333333", "#aaaaaa"], stack=False,
                      x_label="", y_label="Average (0 to 1)")
         gap.columns = ["Feature", "Popular avg", "Less popular avg", "Difference", "Rank"]
         st.dataframe(gap, hide_index=True)
